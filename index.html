@@ -53,10 +53,13 @@ nav.rail .grp.open .sub{display:flex}
 nav.rail .grp .sub a{background:var(--panel-2);color:var(--ink);font-size:.74rem;padding:7px 10px 6px;letter-spacing:.05em;text-align:right;line-height:1.15}
 nav.rail .grp .sub a.on{background:var(--ink);color:var(--ground)}
 nav.rail .grp .g{position:relative}
-/* Backstop group, Classic theme (blue theme below): deep red standing by, bright red when open */
-nav.rail .grp[data-grp="backstop"] .g{background:#4a1016;color:#e2a4a9}
-nav.rail .grp[data-grp="backstop"].open .g{background:#e8303a;color:#fff}
-nav.rail .grp[data-grp="backstop"] .sub a.on{background:#ff9aa0;color:#2a0306}
+/* nested pages: s1 heads a candidate, s2 sits under it */
+nav.rail .grp .sub a.s1{font-weight:700}
+nav.rail .grp .sub a.s2{margin-left:16px;font-size:.7rem}
+/* Backstop group, Classic theme (blue theme below): deep plum standing by, raspberry-plum when open */
+nav.rail .grp[data-grp="backstop"] .g{background:#42102f;color:#dca6c8}
+nav.rail .grp[data-grp="backstop"].open .g{background:#a8327c;color:#fff}
+nav.rail .grp[data-grp="backstop"] .sub a.on{background:#f0aed6;color:#2a0419}
 nav.rail .grp.open .g::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;border-radius:3px;background:var(--ground);transform:translateY(-50%)}
 body:not(.all) main > section:not(.on){display:none}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
@@ -330,34 +333,37 @@ table.cmp3 tr.grp th{padding:14px 10px 6px;color:var(--peach);font-size:.8rem;bo
 :root[data-theme="blue"] nav.rail .grp .sub a.on{background:var(--b-sel);color:#021024;font-weight:700;margin-left:-10px;padding-top:10px;padding-bottom:9px;box-shadow:none}
 :root[data-theme="blue"] nav.rail .grp.open .g::before{background:#eef5ff}
 /* candidates band: cyan-leaning blue, set apart from the royal-blue rail */
-:root[data-theme="blue"] nav.rail .grp[data-grp="primary"] .g,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .g,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .g,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .g,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .g{background:linear-gradient(180deg,#0f7fc4 0%,#08548f 100%);color:#effaff;box-shadow:inset 0 0 12px rgba(120,220,255,.35)}
-:root[data-theme="blue"] nav.rail .grp[data-grp="primary"] .sub a,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a{background:linear-gradient(180deg,#2a9ee0,#1b86cc)}
-:root[data-theme="blue"] nav.rail .grp[data-grp="primary"] .sub a:nth-child(3n+2),:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a:nth-child(3n+2),:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a:nth-child(3n+2),:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a:nth-child(3n+2),:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a:nth-child(3n+2){background:linear-gradient(180deg,#38aceb,#2794d8)}
-:root[data-theme="blue"] nav.rail .grp[data-grp="primary"] .sub a:nth-child(3n),:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a:nth-child(3n),:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a:nth-child(3n),:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a:nth-child(3n),:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a:nth-child(3n){background:linear-gradient(180deg,#2392d6,#1679bd)}
-:root[data-theme="blue"] nav.rail .grp[data-grp="primary"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="primary"] .sub a:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a:hover{background:#5cc4f7;color:#021624}
-:root[data-theme="blue"] nav.rail .grp[data-grp="primary"] .sub a.on,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a.on,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a.on,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a.on,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a.on{background:#9ee6ff;color:#021624}
-/* PQC agile: blue-pink orchid so the agile track stands out */
-:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .g{background:linear-gradient(180deg,#c443d8 0%,#7b2cbf 100%);color:#fff4fe;box-shadow:inset 0 0 14px rgba(255,150,240,.45),0 0 14px rgba(214,90,230,.35)}
-:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a{background:linear-gradient(180deg,#d264e0,#b84fd2);color:#fff6ff}
-:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a:nth-child(3n+2){background:linear-gradient(180deg,#dc74e6,#c45cd8)}
-:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a:nth-child(3n){background:linear-gradient(180deg,#c858dc,#a845c8)}
-:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a:hover{background:#ee8ff2;color:#22042a}
-:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a.on{background:#ffc2f4;color:#22042a}
-:root[data-theme="blue"] nav.rail .grp[data-grp="agile"].open .g::before{background:#ffe3fb}
-:root[data-theme="blue"] section[id^="agile"][style]{--sbar:#e07ae6}
-/* PL-PQC Backstop: red alert. Closed: deep red, not backlit (standing by). Open: backlit red alert, the subs full red,
-   the selection light red at the blue selection's brightness, dark text as on blue. */
-:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .g{background:linear-gradient(180deg,#4a0b12 0%,#2c050a 100%);color:#c98a90;box-shadow:none}
-:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"].open .g{background:linear-gradient(180deg,#ff3340 0%,#c3101d 100%);color:#fff2f2;box-shadow:inset 0 0 14px rgba(255,170,170,.5),0 0 16px rgba(255,40,50,.55);animation:bs-alert 2.4s ease-in-out infinite}
-:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a{background:linear-gradient(180deg,#f0333f,#d11f2c);color:#fff4f4}
-:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a:nth-child(3n+2){background:linear-gradient(180deg,#fa4450,#de2a37)}
-:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a:nth-child(3n){background:linear-gradient(180deg,#e32a36,#bf1925)}
-:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .g:hover{background:linear-gradient(180deg,#8a1620,#5a0c13);color:#ffd6d9}
-:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"].open .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a:hover{background:#ff6b74;color:#2a0306}
-:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a.on{background:#ffa3a8;color:#2a0306;font-weight:700;margin-left:-10px;padding-top:10px;padding-bottom:9px;box-shadow:none}
-:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"].open .g::before{background:#fff2f2}
-:root[data-theme="blue"] section[id^="backstop"][style]{--sbar:#ff4a55}
-@keyframes bs-alert{0%,100%{box-shadow:inset 0 0 14px rgba(255,170,170,.5),0 0 10px rgba(255,40,50,.4)}50%{box-shadow:inset 0 0 18px rgba(255,190,190,.65),0 0 22px rgba(255,40,50,.75)}}
+:root[data-theme="blue"] nav.rail .grp[data-grp="primes"] .g,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .g,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .g,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .g,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .g{background:linear-gradient(180deg,#0f7fc4 0%,#08548f 100%);color:#effaff;box-shadow:inset 0 0 12px rgba(120,220,255,.35)}
+:root[data-theme="blue"] nav.rail .grp[data-grp="primes"] .sub a,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a{background:linear-gradient(180deg,#2a9ee0,#1b86cc)}
+:root[data-theme="blue"] nav.rail .grp[data-grp="primes"] .sub a:nth-child(3n+2),:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a:nth-child(3n+2),:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a:nth-child(3n+2),:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a:nth-child(3n+2),:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a:nth-child(3n+2){background:linear-gradient(180deg,#38aceb,#2794d8)}
+:root[data-theme="blue"] nav.rail .grp[data-grp="primes"] .sub a:nth-child(3n),:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a:nth-child(3n),:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a:nth-child(3n),:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a:nth-child(3n),:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a:nth-child(3n){background:linear-gradient(180deg,#2392d6,#1679bd)}
+:root[data-theme="blue"] nav.rail .grp[data-grp="primes"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="primes"] .sub a:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a:hover{background:#5cc4f7;color:#021624}
+:root[data-theme="blue"] nav.rail .grp[data-grp="primes"] .sub a.on,:root[data-theme="blue"] nav.rail .grp[data-grp="prime2"] .sub a.on,:root[data-theme="blue"] nav.rail .grp[data-grp="prime3"] .sub a.on,:root[data-theme="blue"] nav.rail .grp[data-grp="pqcdemo"] .sub a.on,:root[data-theme="blue"] nav.rail .grp[data-grp="addressing"] .sub a.on{background:#9ee6ff;color:#021624}
+/* PQC-Card Agile: violet purple so the agile track stands out (top of the rail) */
+:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .g{background:linear-gradient(180deg,#8a4ee6 0%,#5427b0 100%);color:#f6f0ff;box-shadow:inset 0 0 14px rgba(190,150,255,.45),0 0 14px rgba(130,80,230,.35)}
+:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a{background:linear-gradient(180deg,#8c5ae4,#7442d0);color:#f8f4ff}
+:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a:nth-child(3n+2){background:linear-gradient(180deg,#9a6aee,#8052dc)}
+:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a:nth-child(3n){background:linear-gradient(180deg,#7e4cd8,#6638c0)}
+:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a:hover{background:#b08cf7;color:#160632}
+:root[data-theme="blue"] nav.rail .grp[data-grp="agile"] .sub a.on{background:#d8c6ff;color:#160632}
+:root[data-theme="blue"] nav.rail .grp[data-grp="agile"].open .g::before{background:#efe6ff}
+:root[data-theme="blue"] section[id^="agile"][style]{--sbar:#a77ff2}
+/* PL-PQC Backstop: reddish purple (plum). Closed: deep plum, not backlit (standing by). Open: backlit raspberry-plum,
+   the subs in plum shades, the selection light orchid-pink at the blue selection's brightness, dark text as on blue. */
+:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .g{background:linear-gradient(180deg,#4a1038 0%,#2b0720 100%);color:#d39cc0;box-shadow:none}
+:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"].open .g{background:linear-gradient(180deg,#b23a86 0%,#7a1a5a 100%);color:#fff2fa;box-shadow:inset 0 0 14px rgba(240,170,215,.45),0 0 16px rgba(180,50,130,.5);animation:bs-alert 2.4s ease-in-out infinite}
+:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a{background:linear-gradient(180deg,#a8367e,#8c2668);color:#fff4fb}
+:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a:nth-child(3n+2){background:linear-gradient(180deg,#b5448b,#982f74)}
+:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a:nth-child(3n){background:linear-gradient(180deg,#9a2e72,#7e1f5c)}
+:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .g:hover{background:linear-gradient(180deg,#7a1c5c,#52103e);color:#f6d4ea}
+:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"].open .g:hover,:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a:hover{background:#d06aa8;color:#2a0419}
+:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"] .sub a.on{background:#f2b8dc;color:#2a0419;font-weight:700;margin-left:-10px;padding-top:10px;padding-bottom:9px;box-shadow:none}
+:root[data-theme="blue"] nav.rail .grp[data-grp="backstop"].open .g::before{background:#fff2fa}
+:root[data-theme="blue"] section[id^="backstop"][style]{--sbar:#d05a9e}
+@keyframes bs-alert{0%,100%{box-shadow:inset 0 0 14px rgba(240,170,215,.45),0 0 10px rgba(180,50,130,.35)}50%{box-shadow:inset 0 0 18px rgba(245,190,225,.6),0 0 20px rgba(180,50,130,.65)}}
+:root[data-theme="blue"] nav.rail .grp .sub a.s2{background:linear-gradient(180deg,#1677b8,#0f62a0)}
+:root[data-theme="blue"] nav.rail .grp .sub a.s2:hover{background:#5cc4f7;color:#021624}
+:root[data-theme="blue"] nav.rail .grp .sub a.s2.on{background:#9ee6ff;color:#021624;margin-left:6px}
 @media (prefers-reduced-motion: reduce){ nav.rail .grp[data-grp="backstop"].open .g{animation:none !important} }
 :root[data-theme="blue"] .chip{background:linear-gradient(180deg,#2f64e0,#1f4abd);color:#eef5ff}
 :root[data-theme="blue"] .chip.sub{background:linear-gradient(180deg,#3a74ee,#2c62dc)}
@@ -391,14 +397,12 @@ table.cmp3 tr.grp th{padding:14px 10px 6px;color:var(--peach);font-size:.8rem;bo
 <div class="grid2">
 <nav class="rail" aria-label="Sections">
   <div class="cap"></div>
-  <div class="grp" data-grp="overview"><a class="g" href="#status">Overview</a><div class="sub"><a href="#status">Start here: the three candidates</a><a href="#openq">Open questions</a><a href="#likely">Likelihoods and positions</a><a href="#clock">The clock</a></div></div>
-  <div class="grp" data-grp="primary"><a class="g" href="#primary">Prime Candidate 1</a><div class="sub"><a href="#primary">Prime Candidate 1: shared references</a><a href="#cat">Category 3 or 5</a><a href="#memory">Card memory</a><a href="#kemauth">ML-KEM card authentication</a></div></div>
-  <div class="grp" data-grp="prime2"><a class="g" href="#prime-2">Prime Candidate 2</a><div class="sub"><a href="#prime-2">Prime Candidate 2: classical command retention</a></div></div>
-  <div class="grp" data-grp="prime3"><a class="g" href="#prime-3">Prime Candidate 3</a><div class="sub"><a href="#prime-3">Prime Candidate 3: four references</a></div></div>
-  <div class="grp" data-grp="pqcdemo"><a class="g" href="#pqcdemo">PQC PIV Demo</a><div class="sub"><a href="#pqcdemo">What was tested</a><a href="#pqcdemo-summary">Summary: 2 middlewares, 5 cards</a><a href="#pqcdemo-real">Bench and the real world</a><a href="#pqcdemo-play">Replay a run</a><a href="#pqcdemo-results">Results</a><a href="#pqcdemo-more">More tests</a><a href="#pqcdemo-speed">Speed: door and desk</a><a href="#pqcdemo-faq">FAQ</a><a href="#pqcdemo-bench">What it ran on</a></div></div>
-  <div class="grp" data-grp="addressing"><a class="g" href="#options">All Candidates</a><div class="sub"><a href="#options">All candidate designs</a><a href="#kdp">Key decision: 00 or 80</a><a href="#proscons">Pros and cons</a><a href="#depth">History depth</a><a href="#transition">Over time</a><a href="#rollover">Rollover and history</a></div></div>
-  <div class="grp" data-grp="agile"><a class="g" href="#agile">PQC agile</a><div class="sub"><a href="#agile">The agile cards</a><a href="#agile-cost">Cost per transaction</a><a href="#agile-memory">Card memory</a><a href="#agile-legacy">Middleware</a><a href="#agile-feedback">Availability feedback</a><a href="#agile-signed">Signed issuer policy</a><a href="#agile-contactless">Contactless channel</a><a href="#agile-fault">Verify before release</a></div></div>
+  <div class="grp" data-grp="agile"><a class="g" href="#agile">PQC-Card Agile</a><div class="sub"><a href="#agile">The agile cards</a><a href="#agile-cost">Cost per transaction</a><a href="#agile-memory">Card memory</a><a href="#agile-legacy">Middleware</a><a href="#agile-feedback">Availability feedback</a><a href="#agile-signed">Signed issuer policy</a><a href="#agile-contactless">Contactless channel</a><a href="#agile-fault">Verify before release</a></div></div>
   <div class="grp" data-grp="backstop"><a class="g" href="#backstop">PL-PQC Backstop</a><div class="sub"><a href="#backstop">The Backstop card</a><a href="#backstop-size">Will it fit? PL1–PL6</a><a href="#backstop-lms">How LMS works</a><a href="#backstop-tx">Transactions</a><a href="#backstop-open">Open decisions</a></div></div>
+  <div class="grp" data-grp="overview"><a class="g" href="#status">PIV-PQC Overview</a><div class="sub"><a href="#status">Start here: the three candidates</a><a href="#openq">Open questions</a><a href="#likely">Likelihoods and positions</a><a href="#clock">The clock</a></div></div>
+  <div class="grp" data-grp="primes"><a class="g" href="#primary">PIV-PQC Prime Candidates</a><div class="sub"><a class="s1" href="#primary">Prime Candidate 1: shared references</a><a class="s2" href="#cat">Category 3 or 5</a><a class="s2" href="#memory">Card memory</a><a class="s2" href="#kemauth">ML-KEM card authentication</a><a class="s1" href="#prime-2">Prime Candidate 2: classical command retention</a><a class="s1" href="#prime-3">Prime Candidate 3: four references</a></div></div>
+  <div class="grp" data-grp="pqcdemo"><a class="g" href="#pqcdemo">PIV-PQC Demo</a><div class="sub"><a href="#pqcdemo">What was tested</a><a href="#pqcdemo-summary">Summary: 2 middlewares, 5 cards</a><a href="#pqcdemo-real">Bench and the real world</a><a href="#pqcdemo-play">Replay a run</a><a href="#pqcdemo-results">Results</a><a href="#pqcdemo-more">More tests</a><a href="#pqcdemo-speed">Speed: door and desk</a><a href="#pqcdemo-faq">FAQ</a><a href="#pqcdemo-bench">What it ran on</a></div></div>
+  <div class="grp" data-grp="addressing"><a class="g" href="#options">PIV-PQC All Candidates</a><div class="sub"><a href="#options">All candidate designs</a><a href="#kdp">Key decision: 00 or 80</a><a href="#proscons">Pros and cons</a><a href="#depth">History depth</a><a href="#transition">Over time</a><a href="#rollover">Rollover and history</a></div></div>
   <div class="grp" data-grp="capacity"><a class="g" href="#primer-capacity">Card capacity</a><div class="sub"><a href="#primer-capacity">Capacity primer</a><a href="#space">Address space</a><a href="#containers">Containers</a><a href="#sizes">Certificate sizes</a><a href="#keysizes">Key sizes, cost</a></div></div>
   <div class="grp" data-grp="speed"><a class="g" href="#primer-speed">Transaction speed</a><div class="sub"><a href="#primer-speed">Speed primer</a><a href="#measured">Measured flows</a><a href="#acceleration">Acceleration estimate</a></div></div>
   <div class="grp" data-grp="platforms"><a class="g" href="#middleware">Middleware and platforms</a><div class="sub"><a href="#middleware">Middleware today</a><a href="#mw-opensc">OpenSC</a><a href="#mw-windows">Windows</a><a href="#mw-macos">macOS</a><a href="#mw-pacs">PACS readers</a><a href="#mw-cards">Cards and vendors</a><a href="#demos">Middleware comparison</a><a href="#javacard">Java Card</a><a href="#silicon">Silicon</a><a href="#products">Products and proofs</a></div></div>
@@ -453,14 +457,12 @@ table.cmp3 tr.grp th{padding:14px 10px 6px;color:var(--peach);font-size:.8rem;bo
   <h3 style="margin-top:22px">How to use this page</h3>
   <p>The menu on the left holds the groups below. Choosing a group opens its pages beneath it, and one page shows at a time. <b>Previous</b> and <b>Next</b> at the foot of each page step through every page in menu order. In the header, <b>show all</b> puts every page on one long scroll; the <b>minimum category</b> switch (5 · NSS or 3 · non-NSS) sets every calculator and table on the page; and the theme buttons switch between Blue and Classic. Hover a cell in any address-space grid to see what sits there. Values marked ASN1-PQC-Lab are this project's placeholders, not NIST's.</p>
   <div class="panel" style="overflow-x:auto"><table class="lktab"><thead><tr><th>menu group</th><th>what it holds</th></tr></thead><tbody>
-    <tr><td><a href="#status">Overview</a></td><td class="b">This page; <a href="#openq">open questions</a>; <a href="#likely">likelihoods and positions</a>; <a href="#clock">the clock</a> of federal deadlines.</td></tr>
-    <tr><td><a href="#primary">Prime Candidate 1</a></td><td class="b">The shared-reference design in full; <a href="#cat">category 3 or 5</a>; <a href="#memory">card memory</a>; <a href="#kemauth">ML-KEM card authentication</a> at the door.</td></tr>
-    <tr><td><a href="#prime-2">Prime Candidate 2</a></td><td class="b">Classical command retention: its design card, caveats and address-space grid.</td></tr>
-    <tr><td><a href="#prime-3">Prime Candidate 3</a></td><td class="b">Four references: its design card, caveats and address-space grid.</td></tr>
-    <tr><td><a href="#pqcdemo">PQC PIV Demo</a></td><td class="b">The bench: the three candidates, today's card and a PQC-only control against unmodified and modified OpenSC. Results, replays of each run, extra tests, door and desk speed, FAQ, and what it ran on.</td></tr>
-    <tr><td><a href="#options">All Candidates</a></td><td class="b">Every design considered, each with its own page; the 00-or-80 key decision; pros and cons; history depth; how a card changes over time; rollover and history.</td></tr>
-    <tr><td><a href="#agile">PQC agile</a></td><td class="b">ASN1-PQC-Lab cards with further families (SLH-DSA, Falcon, HQC) beside ML-DSA and ML-KEM: cost per transaction, card memory, middleware, the contactless channel, and verify before release (fault attacks on signing). Separate from the three candidates.</td></tr>
+    <tr><td><a href="#agile">PQC-Card Agile</a></td><td class="b">ASN1-PQC-Lab cards with further families (SLH-DSA, Falcon, HQC) beside ML-DSA and ML-KEM: cost per transaction, card memory, middleware, the contactless channel, and verify before release (fault attacks on signing). Separate from the three candidates.</td></tr>
     <tr><td><a href="#backstop">PL-PQC Backstop</a></td><td class="b">The post-lattice card: SLH-DSA, HashSLH-DSA and HQC only, in the classic CLA 00 commands. Six variants PL1–PL6 (key layout × SLH-DSA or LMS issuer) at category 5 and 3, sized against today’s chips; how LMS works; the open decisions.</td></tr>
+    <tr><td><a href="#status">PIV-PQC Overview</a></td><td class="b">This page; <a href="#openq">open questions</a>; <a href="#likely">likelihoods and positions</a>; <a href="#clock">the clock</a> of federal deadlines.</td></tr>
+    <tr><td><a href="#primary">PIV-PQC Prime Candidates</a></td><td class="b">The three leading designs, each nested in this group. <a href="#primary">Prime Candidate 1</a>: the shared-reference design in full, with <a href="#cat">category 3 or 5</a>, <a href="#memory">card memory</a> and <a href="#kemauth">ML-KEM card authentication</a> at the door. <a href="#prime-2">Prime Candidate 2</a>: classical command retention. <a href="#prime-3">Prime Candidate 3</a>: four references. Each has its design card, caveats and address-space grid.</td></tr>
+    <tr><td><a href="#pqcdemo">PIV-PQC Demo</a></td><td class="b">The bench: the three candidates, today's card and a PQC-only control against unmodified and modified OpenSC. Results, replays of each run, extra tests, door and desk speed, FAQ, and what it ran on.</td></tr>
+    <tr><td><a href="#options">PIV-PQC All Candidates</a></td><td class="b">Every design considered, each with its own page; the 00-or-80 key decision; pros and cons; history depth; how a card changes over time; rollover and history.</td></tr>
     <tr><td><a href="#primer-capacity">Card capacity</a></td><td class="b">What fits on a card: a capacity primer, the key-reference address space, containers, certificate sizes, key sizes.</td></tr>
     <tr><td><a href="#primer-speed">Transaction speed</a></td><td class="b">A speed primer, measured APDU flows, and an acceleration estimate.</td></tr>
     <tr><td><a href="#middleware">Middleware and platforms</a></td><td class="b">OpenSC, Windows, macOS, PACS readers, cards and vendors, Java Card, silicon, and products shown so far.</td></tr>
@@ -3956,6 +3958,8 @@ offCardCertURL = http://&lt;DNS name&gt;/&lt;ASCII-HEX SHA-256 of the file&gt;  
   // ---------- router: one section at a time, nested menu ----------
   var ORDER = [].slice.call(document.querySelectorAll('nav.rail .sub a')).map(function(a){return a.getAttribute('href').slice(1);});   // the menu's order, not the DOM's
   var body = document.body;
+  (function(){ var pg = document.querySelector('main > .pager');   // DOM follows the menu, so show all reads in menu order
+    ORDER.forEach(function(id){ var x = document.getElementById(id); if (x && x.parentNode.tagName==='MAIN') x.parentNode.insertBefore(x, pg); }); })();
   var LEGACY = {'alt-K':'prime-2', 'alt-S':'prime-3'};   // legacy anchors kept so old links work
   function showSection(id){
     var target = null;
