@@ -7,8 +7,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: a console. A left elbow rail carries the section index; every section opens with its own coloured
-   elbow bar; the address-space grids and the APDU tables sit in panels. Dark-first (console black); the switch gives a
-   paper variant with the same bars. Display Antonio, body Figtree, data JetBrains Mono. */
+   elbow bar; the address-space grids and the APDU tables sit in panels. Dark-first (console black); the switch gives Blue or Classic. Display Antonio, body Figtree, data JetBrains Mono. */
 :root {
   color-scheme: dark;
   --ground:#000000; --panel:#0c0b14; --panel-2:#17152a; --line:#2a2740; --ink:#f3e9dc; --muted:#c8b9a9; --faint:#8f8577;
@@ -17,12 +16,6 @@
   --c-key:var(--sky); --c-retired:var(--lavender); --c-pin:var(--gold); --c-bio:var(--red); --c-free:#000000; --c-pqc:var(--peach); --c-kem:var(--mint); --c-dual:var(--pink); --c-admin:var(--sky);
   --f-display:"Antonio","Arial Narrow","Roboto Condensed",sans-serif; --f-body:"Figtree","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --shadow:0 14px 40px rgba(0,0,0,.55);
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --ground:#f6f0e4; --panel:#fffaf1; --panel-2:#efe5d4; --line:#d9ccb8; --ink:#1e1a24; --muted:#5b5262; --faint:#7d7386;
-  --peach:#d9602a; --gold:#b8860b; --lavender:#8a4f9e; --blue:#4a4ad4; --sky:#2c6fb5; --red:#b23a3a; --tan:#b56f2a; --mint:#1f8a4c; --pink:#c2287a;
-  --c-free:#fffaf1; --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.08);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 15px/1.55 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
@@ -60,13 +53,10 @@ nav.rail .grp.open .sub{display:flex}
 nav.rail .grp .sub a{background:var(--panel-2);color:var(--ink);font-size:.74rem;padding:7px 10px 6px;letter-spacing:.05em;text-align:right;line-height:1.15}
 nav.rail .grp .sub a.on{background:var(--ink);color:var(--ground)}
 nav.rail .grp .g{position:relative}
-/* Backstop group, Classic and Paper themes (blue theme below): deep red standing by, bright red when open */
+/* Backstop group, Classic theme (blue theme below): deep red standing by, bright red when open */
 nav.rail .grp[data-grp="backstop"] .g{background:#4a1016;color:#e2a4a9}
 nav.rail .grp[data-grp="backstop"].open .g{background:#e8303a;color:#fff}
 nav.rail .grp[data-grp="backstop"] .sub a.on{background:#ff9aa0;color:#2a0306}
-:root[data-theme="light"] nav.rail .grp[data-grp="backstop"] .g{background:#f0d0d3;color:#8a1c24}
-:root[data-theme="light"] nav.rail .grp[data-grp="backstop"].open .g{background:#d7262f;color:#fff}
-:root[data-theme="light"] nav.rail .grp[data-grp="backstop"] .sub a.on{background:#b3141d;color:#fff}
 nav.rail .grp.open .g::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;border-radius:3px;background:var(--ground);transform:translateY(-50%)}
 body:not(.all) main > section:not(.on){display:none}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
@@ -395,7 +385,7 @@ table.cmp3 tr.grp th{padding:14px 10px 6px;color:var(--peach);font-size:.8rem;bo
     <p class="tag">Personal Identity Verification under ML-DSA and ML-KEM: three candidate designs for holding post-quantum keys beside the classical ones, each tested on the ASN1-PQC-Lab bench. Also here: every other design considered, the open questions, how middleware would talk to the card, and what the ASN1-PQC-Lab measured.</p>
   </div>
   <div class="hdr-ctl"><span class="note" style="font:600 .72rem/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)">minimum category</span><button class="chip" id="cat-5" type="button" aria-pressed="true" title="Category 5 minimum (ML-KEM-1024, ML-DSA-87): the default, for National Security Systems (NSS) under CNSSP 15 / CNSA 2.0">5 · NSS</button><button class="chip" id="cat-3" type="button" aria-pressed="false" title="Category 3 minimum (ML-KEM-768, ML-DSA-65): an option for civilian, non-NSS agencies; NIST IR 8547's general default">3 · non-NSS</button><button class="chip sub" id="viewmode" type="button" aria-pressed="false" title="Show every section on one page">show all</button>
-  <span class="thm" id="theme" role="group" aria-label="Theme"><button class="chip" type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button class="chip" type="button" data-t="dark" aria-pressed="false" title="The original console colours">Classic</button><button class="chip" type="button" data-t="light" aria-pressed="false" title="Paper (light)">Paper</button></span></div>
+  <span class="thm" id="theme" role="group" aria-label="Theme"><button class="chip" type="button" data-t="blue" aria-pressed="true" title="Console blue (default)">Blue</button><button class="chip" type="button" data-t="dark" aria-pressed="false" title="The original console colours">Classic</button></span></div>
 </header>
 
 <div class="grid2">
@@ -461,7 +451,7 @@ table.cmp3 tr.grp th{padding:14px 10px 6px;color:var(--peach);font-size:.8rem;bo
 <div class="panel" id="estimate-caveat" style="margin-top:14px"><b>Inferred estimates, not vendor data.</b> Memory sizes and “ship ranges” for card chips, the card products they might sit in, compute times, transaction times, and every item marked <b>ASN1-PQC-Lab</b> are inferred from public data sheets, published papers and the lab's own measurements. They are not figures supplied by any vendor, and no vendor has reviewed them. Where a vendor publishes no figure, the page says so and does not fill the gap. Treat them as planning estimates and check any decision against the vendor's own current data.</div>
 
   <h3 style="margin-top:22px">How to use this page</h3>
-  <p>The menu on the left holds the groups below. Choosing a group opens its pages beneath it, and one page shows at a time. <b>Previous</b> and <b>Next</b> at the foot of each page step through every page in menu order. In the header, <b>show all</b> puts every page on one long scroll; the <b>minimum category</b> switch (5 · NSS or 3 · non-NSS) sets every calculator and table on the page; and the theme buttons switch between Blue, Classic and Paper. Hover a cell in any address-space grid to see what sits there. Values marked ASN1-PQC-Lab are this project's placeholders, not NIST's.</p>
+  <p>The menu on the left holds the groups below. Choosing a group opens its pages beneath it, and one page shows at a time. <b>Previous</b> and <b>Next</b> at the foot of each page step through every page in menu order. In the header, <b>show all</b> puts every page on one long scroll; the <b>minimum category</b> switch (5 · NSS or 3 · non-NSS) sets every calculator and table on the page; and the theme buttons switch between Blue and Classic. Hover a cell in any address-space grid to see what sits there. Values marked ASN1-PQC-Lab are this project's placeholders, not NIST's.</p>
   <div class="panel" style="overflow-x:auto"><table class="lktab"><thead><tr><th>menu group</th><th>what it holds</th></tr></thead><tbody>
     <tr><td><a href="#status">Overview</a></td><td class="b">This page; <a href="#openq">open questions</a>; <a href="#likely">likelihoods and positions</a>; <a href="#clock">the clock</a> of federal deadlines.</td></tr>
     <tr><td><a href="#primary">Prime Candidate 1</a></td><td class="b">The shared-reference design in full; <a href="#cat">category 3 or 5</a>; <a href="#memory">card memory</a>; <a href="#kemauth">ML-KEM card authentication</a> at the door.</td></tr>
@@ -2998,7 +2988,7 @@ offCardCertURL = http://&lt;DNS name&gt;/&lt;ASCII-HEX SHA-256 of the file&gt;  
 
   // ---------- theme ----------
   var root = document.documentElement, sw = document.getElementById('theme');
-  var THEMES = ['blue','dark','light'];                                   // blue = Console blue (default), dark = classic console, light = paper
+  var THEMES = ['blue','dark'];                                           // blue = Console blue (default), dark = classic console
   function paint(){ var t = root.getAttribute('data-theme'); sw.querySelectorAll('[data-t]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.t===t ? 'true' : 'false'); }); drawChart(); }
   var saved = null; try { saved = localStorage.getItem('pqc-piv-theme2'); } catch(e){}
   root.setAttribute('data-theme', THEMES.indexOf(saved)>=0 ? saved : 'blue');
