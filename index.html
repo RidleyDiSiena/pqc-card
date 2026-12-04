@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Post-quantum PIV card designs: candidate layouts, card demos and ASN1-PQC-Lab results.">
-<title>PIV-PQC Shared-Reference Design</title>
+<title>PQC-Card</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: a console. A left elbow rail carries the section index; every section opens with its own coloured
@@ -381,7 +381,7 @@ table.cmp3 tr.grp th{padding:14px 10px 6px;color:var(--peach);font-size:.8rem;bo
 <header class="top">
   <div class="brand">
     <div class="bar" aria-hidden="true"><div class="elbow"></div><div class="seg b"></div><div class="seg"></div></div>
-    <h1>PIV-PQC Shared-Reference Design</h1>
+    <h1>PQC-Card</h1>
     <p class="tag">Personal Identity Verification under ML-DSA and ML-KEM: three candidate designs for holding post-quantum keys beside the classical ones, each tested on the ASN1-PQC-Lab bench. Also here: every other design considered, the open questions, how middleware would talk to the card, and what the ASN1-PQC-Lab measured.</p>
   </div>
   <div class="hdr-ctl"><span class="note" style="font:600 .72rem/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)">minimum category</span><button class="chip" id="cat-5" type="button" aria-pressed="true" title="Category 5 minimum (ML-KEM-1024, ML-DSA-87): the default, for National Security Systems (NSS) under CNSSP 15 / CNSA 2.0">5 · NSS</button><button class="chip" id="cat-3" type="button" aria-pressed="false" title="Category 3 minimum (ML-KEM-768, ML-DSA-65): an option for civilian, non-NSS agencies; NIST IR 8547's general default">3 · non-NSS</button><button class="chip sub" id="viewmode" type="button" aria-pressed="false" title="Show every section on one page">show all</button>
@@ -2968,7 +2968,7 @@ offCardCertURL = http://&lt;DNS name&gt;/&lt;ASCII-HEX SHA-256 of the file&gt;  
 <div class="pager"><button class="chip" id="prev" type="button">◀ previous</button><span class="note" id="where"></span><button class="chip" id="next" type="button">next ▶</button></div>
 </main>
 </div>
-<footer class="shell">PIV-PQC Shared-Reference Design, from the ASN1-PQC-Lab’s status report; everything stays on the table until ruled out. Rollover, Borrowed history, Shared references, Split history, Global half and MSE SET addressing are shapes under discussion or derived from the drafts; the two dual-applet designs are the ASN1-PQC-Lab’s own boundary cases and nobody's proposal. Where NIST has no value, this page shows none; vendor-draft and ASN1-PQC-Lab placeholders are marked wherever they appear.</footer>
+<footer class="shell">PQC-Card, from the ASN1-PQC-Lab’s status report; everything stays on the table until ruled out. Rollover, Borrowed history, Shared references, Split history, Global half and MSE SET addressing are shapes under discussion or derived from the drafts; the two dual-applet designs are the ASN1-PQC-Lab’s own boundary cases and nobody's proposal. Where NIST has no value, this page shows none; vendor-draft and ASN1-PQC-Lab placeholders are marked wherever they appear.</footer>
 </div>
 
 <script type="application/json" id="data">
