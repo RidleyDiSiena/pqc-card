@@ -410,6 +410,7 @@ table.cmp3 tr.grp th{padding:14px 10px 6px;color:var(--peach);font-size:.8rem;bo
   <div class="grp" data-grp="standards"><a class="g" href="#ir8547">Standards</a><div class="sub"><a href="#ir8547">NIST IR 8547 (final)</a><a href="#asides">The 22 asides</a><a href="#identifiers">Identifiers in the wild</a></div></div>
   <div class="grp" data-grp="disp"><a class="g" href="#disp">Dispositions</a><div class="sub"><a href="#disp">ASN1-PQC-Lab Dispositions</a><a href="#disp-size">D-1 Size thresholds</a><a href="#disp-refs">D-2 New PQC references</a><a href="#disp-gaps">D-3 to D-11 Gap review</a></div></div>
   <div class="grp" data-grp="record"><a class="g" href="#history">Record</a><div class="sub"><a href="#history">Timeline</a><a href="#stdstatus">Standards status</a><a href="#nistlog">NIST drafts and comments</a><a href="#sources">Sources and links</a><a href="#changes">Record of changes</a><a href="#credits">Credits</a></div></div>
+  <a class="ext" href="https://ridleydisiena.github.io/pqc-tutorial/" target="_blank" rel="noopener" title="PQC Wonderland tutorial (opens in a new window)">PQC Tutorial ↗</a>
   <div class="foot"></div>
 </nav>
 <main>
@@ -3961,7 +3962,7 @@ offCardCertURL = http://&lt;DNS name&gt;/&lt;ASCII-HEX SHA-256 of the file&gt;  
   (function(){ var pg = document.querySelector('main > .pager');   // DOM follows the menu, so show all reads in menu order
     ORDER.forEach(function(id){ var x = document.getElementById(id); if (x && x.parentNode.tagName==='MAIN') x.parentNode.insertBefore(x, pg); }); })();
   var LEGACY = {'alt-K':'prime-2', 'alt-S':'prime-3'};   // legacy anchors kept so old links work
-  function showSection(id){
+  function showSection(id, home){   // home: the bare site address, start page shown with the menu closed
     var target = null;
     if (LEGACY[id]) { id = LEGACY[id]; try { history.replaceState(null, '', '#'+id); } catch(e){} }
     if (ORDER.indexOf(id) < 0) {      // an anchor inside a section: open that section, then scroll to the anchor
@@ -3969,8 +3970,8 @@ offCardCertURL = http://&lt;DNS name&gt;/&lt;ASCII-HEX SHA-256 of the file&gt;  
       if (host && ORDER.indexOf(host.id) >= 0) { target = inner; id = host.id; } else id = 'status';
     }
     document.querySelectorAll('main > section').forEach(function(x){ x.classList.toggle('on', x.id===id); });
-    document.querySelectorAll('nav.rail .sub a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+id); });
-    document.querySelectorAll('nav.rail .grp').forEach(function(g){ g.classList.toggle('open', !!g.querySelector('.sub a[href="#'+id+'"]')); });
+    document.querySelectorAll('nav.rail .sub a').forEach(function(a){ a.classList.toggle('on', !home && a.getAttribute('href')==='#'+id); });
+    document.querySelectorAll('nav.rail .grp').forEach(function(g){ g.classList.toggle('open', !home && !!g.querySelector('.sub a[href="#'+id+'"]')); });
     var i = ORDER.indexOf(id), sec = document.getElementById(id);
     document.getElementById('where').textContent = (i+1)+' / '+ORDER.length+' · '+(sec.querySelector('h2')||{}).textContent;
     document.getElementById('prev').disabled = i<=0; document.getElementById('next').disabled = i>=ORDER.length-1;
@@ -3978,7 +3979,7 @@ offCardCertURL = http://&lt;DNS name&gt;/&lt;ASCII-HEX SHA-256 of the file&gt;  
     else if (!body.classList.contains('all')) window.scrollTo({top:0, behavior:'instant'});
   }
   function current(){ return (location.hash||'#status').slice(1); }
-  window.addEventListener('hashchange', function(){ showSection(current()); });
+  window.addEventListener('hashchange', function(){ showSection(current(), !location.hash); });
   document.getElementById('prev').addEventListener('click', function(){ var i=ORDER.indexOf(current()); if (i>0) location.hash='#'+ORDER[i-1]; });
   document.getElementById('next').addEventListener('click', function(){ var i=ORDER.indexOf(current()); if (i<ORDER.length-1) location.hash='#'+ORDER[i+1]; });
   var vm = document.getElementById('viewmode');
@@ -3986,7 +3987,7 @@ offCardCertURL = http://&lt;DNS name&gt;/&lt;ASCII-HEX SHA-256 of the file&gt;  
   vm.addEventListener('click', function(){ setAll(!body.classList.contains('all')); });
   try { setAll(localStorage.getItem('pqc-piv-view')==='all'); } catch(e){ setAll(false); }
   document.querySelectorAll('nav.rail .grp .g').forEach(function(g){ g.addEventListener('click', function(ev){ var grp=g.parentNode; if (!grp.classList.contains('open')) { grp.classList.add('open'); } }); });
-  showSection(current());
+  showSection(current(), !location.hash);
 
   // ---------- capacity primer calculator ----------
   (function(){
